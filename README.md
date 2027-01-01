@@ -1,56 +1,96 @@
-# Welcome to your Expo app 👋
+# ShopEase
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile shopping app built with React Native and Expo. It runs on iOS, Android and the web.
 
-## Get started
+> **Status:** front end only. Login, products and orders use mock data, and there is no backend yet.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Login, signup and forgot password pages with form validation
+- Pages after login are protected, so logged-out users go to the login page
+- Bottom tab bar: Home, Categories, Cart, Orders and Profile
+- Product search and category filter
+- Product details, cart with quantities, and placing an order
+- Loading, empty and error states
+- Light and dark mode
+- Layouts built to support right-to-left languages (text is in English for now)
 
-2. Start the app
+## Tech stack
 
-   ```bash
-   npx expo start
-   ```
+- [Expo](https://expo.dev) SDK 58 and React Native 0.88
+- [Expo Router](https://docs.expo.dev/router/introduction/) for file-based navigation
+- TypeScript in strict mode
+- React Context for login and cart state
 
-In the output, you'll find options to open the app in a
+## Requirements
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Node.js](https://nodejs.org) 22.13 or later (an LTS version is recommended)
+- One of these to run the app:
+  - A phone with [Expo Go](https://expo.dev/go)
+  - Xcode with an iOS simulator (Mac only)
+  - Android Studio with an Android emulator
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+git clone https://github.com/shafayethossai/ShopEase.git
+cd ShopEase
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then scan the QR code with your phone, or press a key in the terminal:
 
-### Other setup steps
+| Key | Action |
+| --- | --- |
+| `i` | Open the iOS simulator |
+| `a` | Open the Android emulator |
+| `w` | Open in the browser |
+| `r` | Reload the app |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Test login
 
-## Learn more
+Login is a mock, so any valid email and any password with at least 8 characters will work. For example:
 
-To learn more about developing your project with Expo, look at the following resources:
+- Email: `test@example.com`
+- Password: `password123`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The session is kept in memory, so restarting the app logs you out and clears the cart.
 
-## Join the community
+## Project structure
 
-Join our community of developers creating universal apps.
+```
+src/
+  app/          Routes and navigation (Expo Router)
+    (auth)/     Login, signup, forgot password
+    (app)/      Pages available after login
+      (tabs)/   Bottom tab pages
+      product/  Product details
+  screens/      The UI of each page
+  components/   Reusable UI components
+  context/      Login and cart state
+  hooks/        Shared hooks for forms, data loading and theme
+  services/     Mock API calls
+  types/        TypeScript types
+  utils/        Formatting, validation and cart helpers
+  constants/    Theme and categories
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+To read the code, start with `src/app/_layout.tsx`. It wraps the whole app and decides whether to show the login pages or the main app.
+
+## Useful commands
+
+| Command | Description |
+| --- | --- |
+| `npx expo start` | Start the development server |
+| `npx expo start -c` | Start with a cleared cache |
+| `npx tsc --noEmit` | Check TypeScript types |
+| `npx expo install <package>` | Add a package that matches the Expo SDK |
+
+## Connecting a backend
+
+API calls are kept in `src/services/`. Replace the mock code in `auth-service.ts`, `product-service.ts` and `order-service.ts` with real requests, keeping the same function names and types so the screens need few changes. A real backend will also need secure session storage.
+
+## License
+
+Released under the [MIT License](LICENSE).
